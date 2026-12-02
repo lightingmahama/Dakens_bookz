@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakens books</title>
+    <link rel="stylesheet" href="css/books.css">
+</head>
+<body>
+    <!-- Sign Up Form Overlay -->
+    <div id="formOverlay">
+        <div class="form-card">
+            <h2>Sign Up</h2>
+            <form id="autoForm">
+                <p>Please provide your details to get started</p>
+                <div class="customer-form">
+                    <label for="name">Name*</label>
+                    <input type="text" id="name" placeholder="Your full name" required>
+
+                    <label for="email">Email*</label>
+                    <input type="email" id="email" placeholder="Your email address" required>
+
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="Your phone number">
+
+                    <div class="choices">
+                        <label>Currency</label><br>
+                        <input class="ghana" type="radio" name="choice" value="ghana" required>
+                        <label for="ghana">Ghana Cedis</label><br>
+                        <input class="america" type="radio" name="choice" value="usd">
+                        <label for="usd">Dollars</label>
+                    </div>
+
+                    <label for="address">Address</label>
+                    <textarea id="address" placeholder="Your address"></textarea>
+                </div>
+
+                <div class="customer-form password-group">
+                    <label for="password">Password*</label>
+                    <input type="password" id="password" placeholder="Choose a password" required>
+                </div>
+
+                <button type="submit" class="submit-btnn" id="authSubmitBtn">Sign Up</button>
+                <p style="margin-top:10px;font-size:0.9rem;">Already have an account? <a href="#" id="toggleAuthMode">Login</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Read access prompt overlay -->
+    <div id="readPromptOverlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2>Access the Full Book</h2>
+            <p>To access the full book, please contact <strong>0530480910</strong>. After contacting, click Continue Reading.</p>
+            <div class="modal-actions">
+                <button class="modal-btn" id="cancelReadBtn">Cancel</button>
+                <button class="modal-btn primary" id="continueReadBtn">Continue Reading</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="continuePromptOverlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2>Continue Reading</h2>
+            <p>This reading session is interrupted. To continue, please contact <strong>0530480910</strong>.</p>
+            <div class="modal-actions">
+                <button class="modal-btn primary" id="contactContinueBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contactLockOverlay" class="modal-overlay hidden">
+        <div class="modal-card">
+            <h2>Reading Locked</h2>
+            <p>You cannot open the book again until you contact <strong>0245187306 / 0209719827</strong>. Click "I Contacted" after you have reached out.</p>
+            <div class="modal-actions">
+                <button class="modal-btn" id="cancelContactLockBtn">Cancel</button>
+                <button class="modal-btn primary" id="confirmContactBtn">I Contacted</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal-overlay hidden">
+        <div class="payment-modal-card">
+            <button class="reader-close" id="closePaymentModalBtn" aria-label="Close payment modal">×</button>
+            <div class="payment-header">
+                <div class="payment-header-row">
+                    <p class="payment-tag">Secure Checkout</p>
+                    <span class="secure-badge">🔒 SSL secured</span>
+                </div>
+                <h2>Choose a payment method</h2>
+            </div>
+
+            <div class="payment-options">
+                <button type="button" class="payment-option selected" data-payment="card">
+                    <span class="payment-icon">💳</span>
+                    <span>
+                        <strong>Credit / Debit Card</strong>
+                        <small>Visa, Mastercard and more</small>
+                    </span>
+                    <span class="brand-list" aria-label="Accepted cards">
+                        <span class="brand-pill visa">VISA</span>
+                        <span class="brand-pill master">MC</span>
+                    </span>
+                </button>
+
+                <button type="button" class="payment-option" data-payment="momo">
+                    <span class="payment-icon">📱</span>
+                    <span>
+                        <strong>Mobile Money</strong>
+                        <small>MTN / Vodafone Cash / AirtelTigo</small>
+                    </span>
+                    <span class="brand-list momo-list" aria-label="MoMo wallets">
+                        <span class="brand-pill momo">MoMo</span>
+                    </span>
+                </button>
+
+                <button type="button" class="payment-option" data-payment="visa">
+                    <span class="payment-icon">🏦</span>
+                    <span>
+                        <strong>Visa</strong>
+                        <small>Bank card checkout</small>
+                    </span>
+                    <span class="brand-list" aria-label="Visa options">
+                        <span class="brand-pill visa">VISA</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="payment-summary">
+                <div>
+                    <span>Selected book</span>
+                    <strong id="paymentBookTitle">Book Title</strong>
+                </div>
+                <strong id="paymentBookPrice">$0.00</strong>
+            </div>
+
+            <div class="modal-actions payment-actions">
+                <button class="modal-btn" id="cancelPaymentBtn" type="button">Cancel</button>
+                <button class="modal-btn primary" id="confirmPaymentBtn" type="button">Continue to Pay</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="readerModal" class="modal-overlay hidden">
+        <div class="reader-card">
+            <button class="reader-close" id="closeReaderBtn" aria-label="Close reader">×</button>
+            <h2 id="readerTitle">Reading Now</h2>
+            <iframe id="readerFrame" src="" title="Book reader"></iframe>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <div class="logo">
+                <img src="images/images (31).jpeg" alt="Dakens Books Logo">
+                <h1>Dakens BOOKS</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-menu" id="navMenu">
+                <a href="#hero">Home</a>
+                <a href="#book-grid">Books</a>
+                <a href="#contact">Complaints</a>
+            </div>
+            <div id="userArea">
+                <span id="userGreeting" style="display:none;color:#333;font-weight:600;"></span>
+                <button id="logoutBtn" class="submit-btnn" style="display:none;">Logout</button>
+                <button id="getStartedBtn" class="submit-btnn">Get Started</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero">
+        <div class="right">
+            <h1>Discover Your New Great Book</h1>
+            <h2>Welcome to <span class="auto-typed"></span></h2>
+        </div>
+    </header>
+
+    <!-- Books Section -->
+    <section class="book-grid" id="book-grid">
+        <!-- Book 1 -->
+        <div class="book-card" data-book-id="divine-tools" data-price="12.00" data-pdf-name="DIVINE TOOLS FOR EFFECTIVE CHRISTIANITY(A5).pdf" data-purchase-url="https://https-expert-parakeet-sqwj-onrender-com.paylead.app/mbkedx">
+            <img src="images/Screenshot 2026-04-30 135605.png" alt="Divine Tools Book Cover">
+            <h3>DIVINE TOOLS FOR EFFECTIVE CHRISTIANITY</h3>
+            <h4>by David Aguriba</h4>
+            <p class="result"></p>
+            <button class="purchase-btn" type="button">Purchase Book</button>
+            <button class="download-btn" type="button">Read PDF</button>
+        </div>
+
+        <!-- Book 2 -->
+        <div class="book-card" data-book-id="all-for-your-good" data-price="10.00" data-pdf-name="ALL FOR YOUR GOOD.pdf" data-purchase-url="https://paylead.app/pay/all-for-your-good-i0arop">
+            <img src="images/Screenshot 2026-04-30 115538.png" alt="All For Your Good Book Cover">
+            <h3>ALL FOR YOUR GOOD</h3>
+            <h4>by David Aguriba</h4>
+            <p class="result2"></p>
+            <button class="purchase-btn" type="button">Purchase Book</button>
+            <button class="download-btn" type="button">Read PDF</button>
+        </div>
+
+        <!-- Book 3 
+        <div class="book-card">
+            <img src="images/download.jfif" alt="Oliver Twist Book Cover">
+            <h3>Oliver Twist</h3>
+            <p class="result3"></p>
+            <a href="#" class="download-btn" target="_blank">Read PDF</a>
+        </div>
+
+        Book 4
+        <div class="book-card">
+            <img src="images/images (1).jfif" alt="The Forest's Secret Book Cover">
+            <h3>The Forest's Secret</h3>
+            <p class="price"></p>
+            <a href="#" class="download-btn" target="_blank">Read PDF</a>
+        </div>
+
+         Book 5
+        <div class="book-card">
+            <img src="images/images.jfif" alt="Harry Potter Book Cover">
+            <h3>Harry Potter</h3>
+            <p class="result5"></p>
+            <a href="#" class="download-btn" target="_blank">Read PDF</a>
+        </div>
+        -->
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <h2>Send a Complaint</h2>
+            <p>Tell us what went wrong. Your email app will open with your complaint addressed to our coder.</p>
+
+            <form action="https://formspree.io/f/mwlogydo" method="POST"
+            class="contact-form" id="complaintForm">
+                <label for="complaintName">Your name</label>
+                <input type="text" id="complaintName" name="name" placeholder="Your name" autocomplete="name" required>
+
+                <label for="complaintEmail">Your email</label>
+                <input type="email" id="complaintEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+
+                <label for="complaintSubject">Subject</label>
+                <input type="text" id="complaintSubject" name="subject" placeholder="What is your complaint about?" required>
+
+                <label for="complaintMessage">Complaint details</label>
+                <textarea id="complaintMessage" name="message" placeholder="Describe the issue" rows="5" required></textarea>
+
+                <button type="submit" class="submit-btn">Continue with Gmail</button>
+                <p class="complaint-status" id="complaintStatus" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Dakens BOOKS</h3>
+                <p>Your favorite local bookstore, with words from books to your heart.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#book-grid">Books</a></li>
+                    <li><a href="#contact">Complaints</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-social">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#">Through Unipra North JHS</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dakens Books. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js"></script>
+    <script src="javascript/books.js"></script>
+</body>
+</html>
